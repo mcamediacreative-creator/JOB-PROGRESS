@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Tracker | Printing & Signage</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Adding these classes here just to ensure 'hidden' works immediately */
+        .hidden { display: none !important; }
+        .container { max-width: 800px; margin: 20px auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+    </style>
+</head>
+<body>
+
+    <section id="login-section" class="container">
+        <h2>Staff Login</h2>
+        <div class="admin-form">
+            <input type="email" id="login-email" placeholder="Staff Email">
+            <input type="password" id="login-password" placeholder="Password">
+            <button onclick="login()">Login to Dashboard</button>
+        </div>
+    </section>
+
+    <section id="customer-portal" class="container">
+        <h1>Track Your Job Progress</h1>
+        <p>Enter your phone number to check your status.</p>
+        <div class="search-box">
+            <input type="text" id="cust-phone-input" placeholder="e.g., 0123456789">
+            <button onclick="checkProgress()">Check Status</button>
+        </div>
+        <div id="status-display" class="hidden">
+            <div class="card" style="background: #f0f9ff; padding: 15px; border-left: 5px solid #007bff;">
+                <h2 id="display-job-name">---</h2>
+                <div class="status-badge" id="display-status" style="background: #007bff; color: white; padding: 5px 10px; display: inline-block; border-radius: 4px;">---</div>
+                <p><strong>Estimated Completion:</strong> <span id="display-date">---</span></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="staff-portal" class="container hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>Staff Dashboard</h2>
+            <button onclick="logout()" style="background:#6c757d;">Logout</button>
+        </div>
+        
+        <div class="admin-form" style="display: grid; gap: 10px; margin-top: 20px;">
+            <input type="text" id="job-name" placeholder="Job Name">
+            <input type="text" id="cust-phone" placeholder="Customer Phone Number">
+            <input type="date" id="exp-date">
+            <select id="job-status">
+                <option value="In Line">In Line</option>
+                <option value="In View">In View</option>
+                <option value="Designing">Designing</option>
+                <option value="Printing">Printing</option>
+                <option value="Finishing">Finishing</option>
+                <option value="Installation">Installation</option>
+                <option value="Ready to Pickup">Ready to Pickup</option>
+            </select>
+            <button onclick="addOrUpdateJob()" style="background: #28a745;">Update Progress</button>
+        </div>
+
+        <table style="width:100%; margin-top: 30px; border-collapse: collapse;">
+            <thead>
+                <tr style="background: #eee;">
+                    <th style="padding: 10px; border: 1px solid #ddd;">Phone</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Job Name</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Status</th>
+                    <th style="padding: 10px; border: 1px solid #ddd;">Action</th>
+                </tr>
+            </thead>
+            <tbody id="job-list-body">
+                </tbody>
+        </table>
+    </section>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
